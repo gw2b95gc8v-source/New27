@@ -1,0 +1,10 @@
+{
+  "name": "Neustart 2027 – Persönliches Dashboard",
+  "short_name": "Neustart 2027",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f2",
+  "theme_color": "#17251f",
+  "lang": "de",
+  "icons": []
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17251f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Neustart 2027">
+<link rel="manifest" href="manifest.json">
+<title>Neustart 2027</title>
+<style>
+:root{--bg:#f4f6f2;--card:#fff;--ink:#17251f;--muted:#69766f;--green:#287653;--line:#e4e9e3;--soft:#eaf2ec;--amber:#fff3dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:760px;margin:auto;padding:18px 16px 40px}.hero{background:#17251f;color:white;border-radius:24px;padding:23px 20px;margin-bottom:16px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9d5c3}.hero h1{font-size:30px;margin:7px 0}.hero p{margin:4px 0;color:#d4e0d8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#ffffff16;border:1px solid #ffffff20;border-radius:14px;padding:10px}.stat b{display:block;font-size:21px}.stat small{color:#d4e0d8}
+nav{display:flex;gap:7px;overflow:auto;padding:2px 0 14px;position:sticky;top:0;background:var(--bg);z-index:2}nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);padding:10px 13px;border-radius:99px;font-weight:600}nav button.active{background:var(--green);color:white;border-color:var(--green)}
+section{display:none}section.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 13px}.card h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:var(--soft);border-radius:15px;padding:13px}.tile strong{display:block;margin:5px 0}.progress{height:9px;background:#e8ede8;border-radius:99px;overflow:hidden;margin:9px 0}.progress span{height:100%;display:block;background:var(--green);width:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row label{display:flex;gap:10px;align-items:center;flex:1}.row input[type=checkbox]{width:21px;height:21px;accent-color:var(--green)}input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);max-width:100%}input[type=number]{width:90px}input[type=range]{width:100%;accent-color:var(--green)}button.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:12px 15px;font-weight:700}button.secondary{background:white;border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--ink)}.pill{display:inline-block;background:var(--soft);padding:5px 9px;border-radius:99px;font-size:12px;color:var(--green);font-weight:700}
+textarea{width:100%;min-height:75px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{background:#f1f4f0;border-radius:10px;text-align:center;padding:8px 2px;font-size:12px}.day.done{background:#d9eee1;color:#17633e}.weeklist{padding:0;list-style:none;margin:0}.weeklist li{padding:12px 0;border-bottom:1px solid var(--line)}.weeklist li:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}.notice{background:var(--amber);border-radius:12px;padding:12px;font-size:13px;line-height:1.45}
+@media(min-width:600px){main{padding-top:28px}.hero{padding:28px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body><main>
+<header class="hero">
+ <div class="eyebrow">Dein persönliches 12-Wochen-Projekt</div>
+ <h1>Neustart 2027 🌱</h1>
+ <p>Vorbereitung ab 01.01. · 12 Wochen ab 04.01.</p>
+ <div class="stats">
+  <div class="stat"><b id="dayCount">–</b><small>Projekttag</small></div>
+  <div class="stat"><b id="weekCount">–</b><small>Projektwoche</small></div>
+  <div class="stat"><b id="overall">0%</b><small>Heute erledigt</small></div>
+ </div>
+</header>
+<nav>
+ <button class="active" data-tab="today">Heute</button><button data-tab="fitness">Fitness</button><button data-tab="cannabis">Cannabis</button><button data-tab="heart">Herz</button><button data-tab="structure">Struktur</button><button data-tab="weeks">12 Wochen</button>
+</nav>
+<section id="today" class="active">
+ <div class="card"><h2>Dein Tages-Check-in</h2><div class="muted" id="todayDate"></div><div class="progress"><span id="todayBar"></span></div><div id="todayTasks"></div></div>
+ <div class="grid">
+  <div class="tile">💪 <strong>Fitness</strong><span class="muted" id="fitnessMini">Noch kein Training abgehakt</span></div>
+  <div class="tile">🌿 <strong>Cannabis</strong><span class="muted" id="cannabisMini">Deinen Tag dokumentieren</span></div>
+  <div class="tile">❤️ <strong>Herz</strong><span class="muted">Kleine Schritte, kein Druck</span></div>
+  <div class="tile">🗓️ <strong>Struktur</strong><span class="muted">Ein Tag nach dem anderen</span></div>
+ </div>
+</section>
+<section id="fitness">
+ <div class="card"><h2>Trainingswoche</h2><p class="muted">Ziel: vier Einheiten pro Woche. Schichtarbeit, Erholung und Tischtennis flexibel berücksichtigen.</p><div id="workouts"></div></div>
+ <div class="card"><h2>Trainingsnotiz</h2><label class="muted" for="workoutNote">Was habe ich gemacht / wie habe ich mich gefühlt?</label><textarea id="workoutNote" placeholder="z. B. Training A, 45 Minuten, Energie gut…"></textarea><button class="primary" id="saveWorkoutNote">Notiz speichern</button></div>
+</section>
+<section id="cannabis">
+ <div class="card"><h2>Mein Ausstieg – ehrlich dokumentieren</h2><p class="muted">Ziel: schrittweise reduzieren und ab 01.01.2027 cannabisfrei bleiben. Keine Scham, nur ehrliche Beobachtung.</p>
+ <div class="row"><label for="uses">Konsumgelegenheiten heute</label><input id="uses" type="number" min="0" max="99" value="0"></div>
+ <div class="row"><label for="craving">Stärke des Verlangens (0–10)</label><input id="craving" type="range" min="0" max="10" value="0"><b id="cravingValue">0</b></div>
+ <div class="row"><label for="trigger">Hauptauslöser</label><select id="trigger"><option value="">Bitte auswählen</option><option>Stress / Überforderung</option><option>Langeweile</option><option>Einsamkeit</option><option>Traurigkeit / Gedanken</option><option>Gewohnheit / Tageszeit</option><option>Soziale Situation</option><option>Sonstiges</option></select></div>
+ <label class="muted" for="cannabisNote">Was hat geholfen, ohne zu konsumieren?</label><textarea id="cannabisNote" placeholder="Spaziergang, jemanden angerufen, Sport…"></textarea><p><button class="primary" id="saveCannabis">Heutigen Eintrag speichern</button></p><div class="notice">Bei starkem oder anhaltendem Entzug, depressiver Stimmung oder Schlafproblemen: Unterstützung durch Suchtberatung oder Hausarzt nutzen. Ein Rückschlag macht deinen Fortschritt nicht zunichte.</div></div>
+ <div class="card"><h2>Dein Verlauf</h2><div id="cannabisHistory" class="muted">Noch keine Einträge.</div></div>
+</section>
+<section id="heart">
+ <div class="card"><h2>Herz-Check-in ❤️</h2><p class="muted">Du musst nicht sofort bereit für eine neue Beziehung sein. Vertrauen darf langsam wachsen.</p>
+ <div class="row"><label for="mood">Wie geht es mir heute? (1–10)</label><input id="mood" type="range" min="1" max="10" value="5"><b id="moodValue">5</b></div>
+ <label class="muted" for="heartPrompt">Was habe ich heute für mich getan? Was brauche ich gerade?</label><textarea id="heartPrompt" placeholder="Ein ehrlicher Gedanke reicht…"></textarea><button class="primary" id="saveHeart">Herz-Check-in speichern</button></div>
+ <div class="card"><h2>Meine Erinnerung</h2><p>Ich darf die Vergangenheit verarbeiten, ohne sie meine Zukunft bestimmen zu lassen. Ich darf Grenzen haben und trotzdem offen bleiben.</p></div>
+</section>
+<section id="structure">
+ <div class="card"><h2>Meine Tagesanker</h2><p class="muted">Passe die Uhrzeiten an Früh-, Mittel- oder Spätschicht an. Die Reihenfolge zählt mehr als die Uhrzeit.</p><ul class="weeklist"><li>🌅 Aufstehen, Bett machen, Körperpflege</li><li>🥗 Regelmäßig essen und ausreichend trinken</li><li>🚶 Bewegung oder Training</li><li>📚 Eine kleine Sache für meine Zukunft</li><li>🌙 Abends 10 Minuten reflektieren und morgen vorbereiten</li></ul></div>
+ <div class="card"><h2>Sonntags-Reset</h2><p class="muted">20 Minuten für deinen Wochenrückblick.</p><label class="muted" for="weeklyReflection">Was lief gut? Was war schwierig? Was ist nächste Woche wichtig?</label><textarea id="weeklyReflection" placeholder="Dein Wochenrückblick…"></textarea><button class="primary" id="saveWeekly">Wochenrückblick speichern</button></div>
+</section>
+<section id="weeks">
+ <div class="card"><h2>Dein 12-Wochen-Fortschritt</h2><div class="progress"><span id="projectBar"></span></div><p class="muted" id="projectLabel">Deine Vorbereitung beginnt am 01.01.; die 12 Trainingswochen starten am 04.01.2027.</p><div id="phase"></div></div>
+ <div class="card"><h2>Wochenübersicht</h2><div id="weekOverview"></div></div>
+ <div class="card"><h2>Meilensteine</h2><ul class="weeklist"><li><b>Woche 1–4 · Fundament</b><br><span class="muted">Routinen aufbauen, Ausstieg stabilisieren, Vergangenes reflektieren.</span></li><li><b>Woche 5–8 · Entwicklung</b><br><span class="muted">Kraft und Ausdauer steigern, neue Kontakte und Selbstvertrauen stärken.</span></li><li><b>Woche 9–12 · Festigung</b><br><span class="muted">Fortschritte sichern, Rückfallprävention und neue Routinen festigen.</span></li></ul></div>
+</section>
+<footer>Deine Einträge bleiben lokal auf diesem Gerät gespeichert. Regelmäßig ein Backup deiner Daten machen.</footer>
+</main>
+<script>
+const KEY='neustart2027-v1';
+const defaults={days:{},workouts:{},cannabis:{},heart:{},notes:{},weekly:{}};
+let data;try{data=Object.assign(defaults,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){data=defaults}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const start=new Date('2027-01-04T12:00:00'), end=new Date('2027-03-28T12:00:00');
+const taskNames=['Bett machen und Körperpflege','Mindestens 20 Minuten Bewegung','Bewusst und regelmäßig essen','Heute cannabisfrei bleiben / Konsum ehrlich dokumentieren','10 Minuten für mich selbst','Abends den nächsten Tag vorbereiten'];
+const $=id=>document.getElementById(id);
+function dateDiff(a,b){return Math.floor((b-a)/86400000)}
+function project(){let now=new Date();now.setHours(12,0,0,0);let d=dateDiff(start,now)+1;let bounded=Math.max(0,Math.min(84,d));$('dayCount').textContent=bounded?bounded+'/84':'Startet am 04.01.';$('weekCount').textContent=bounded?Math.min(12,Math.ceil(bounded/7))+'/12':'–';$('projectBar').style.width=(bounded/84*100)+'%';$('projectLabel').textContent=bounded?`Tag ${bounded} von 84 · ${Math.round(bounded/84*100)} % der Projektzeit`:'Deine Vorbereitung beginnt am 01.01.; die 12 Trainingswochen starten am 04.01.2027.';let phase=bounded<=28?'Fundament':bounded<=56?'Entwicklung':bounded?'Festigung':'Vorbereitung';$('phase').innerHTML='<span class="pill">'+phase+'</span>';let today=data.days[todayKey()]||[];$('overall').textContent=Math.round(today.filter(Boolean).length/6*100)+'%';}
+function renderTasks(){let arr=data.days[todayKey()]||[];$('todayTasks').innerHTML='';taskNames.forEach((name,i)=>{let div=document.createElement('div');div.className='row';let label=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!arr[i];cb.onchange=()=>{arr[i]=cb.checked;data.days[todayKey()]=arr;save();renderTasks()};label.append(cb,document.createTextNode(name));div.append(label);$('todayTasks').append(div)});let pct=arr.filter(Boolean).length/6*100;$('todayBar').style.width=pct+'%';$('overall').textContent=Math.round(pct)+'%';}
+const workoutNames=['Montag · Oberkörper A','Dienstag · Unterkörper / Bauch','Donnerstag · Oberkörper B','Samstag · Ganzkörper'];function renderWorkouts(){let key=todayKey(),weekStart=new Date();weekStart.setHours(12,0,0,0);let monday=(weekStart.getDay()+6)%7;weekStart.setDate(weekStart.getDate()-monday);let wk=weekStart.toISOString().slice(0,10);$('workouts').innerHTML='';workoutNames.forEach((n,i)=>{let div=document.createElement('div');div.className='row';let lab=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!(data.workouts[wk]||[])[i];cb.onchange=()=>{let a=data.workouts[wk]||[];a[i]=cb.checked;data.workouts[wk]=a;save();renderWorkouts();};lab.append(cb,document.createTextNode(n));div.append(lab);$('workouts').append(div)});let count=(data.workouts[wk]||[]).filter(Boolean).length;$('fitnessMini').textContent=count+' von 4 Einheiten diese Woche';}
+function renderCannabis(){let entries=Object.entries(data.cannabis).sort((a,b)=>b[0].localeCompare(a[0]));$('cannabisHistory').innerHTML=entries.length?entries.slice(0,7).map(([d,v])=>`${d}: ${v.uses} Konsumgelegenheiten · Verlangen ${v.craving}/10`).join('<br>'):'Noch keine Einträge.';let v=data.cannabis[todayKey()];$('cannabisMini').textContent=v?(v.uses===0?'Heute kein Konsum dokumentiert':'Heute '+v.uses+' Konsumgelegenheiten'):'Noch nicht dokumentiert';}
+$('craving').oninput=()=>$('cravingValue').textContent=$('craving').value;$('mood').oninput=()=>$('moodValue').textContent=$('mood').value;
+$('saveCannabis').onclick=()=>{data.cannabis[todayKey()]={uses:Math.max(0,+$('uses').value||0),craving:+$('craving').value,trigger:$('trigger').value,note:$('cannabisNote').value};save();renderCannabis();alert('Eintrag gespeichert. Danke für deine Ehrlichkeit.');};
+$('saveHeart').onclick=()=>{data.heart[todayKey()]={mood:+$('mood').value,note:$('heartPrompt').value};save();alert('Dein Check-in ist gespeichert.');};
+$('saveWorkoutNote').onclick=()=>{data.notes[todayKey()]=$('workoutNote').value;save();alert('Trainingsnotiz gespeichert.');};
+$('saveWeekly').onclick=()=>{data.weekly[todayKey()]=$('weeklyReflection').value;save();alert('Wochenrückblick gespeichert.');};
+function renderWeeks(){let html='';for(let w=0;w<12;w++){let s=new Date(start);s.setDate(s.getDate()+w*7);let e=new Date(s);e.setDate(e.getDate()+6);let label=`Woche ${w+1} · ${s.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}–${e.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}`;let count=0;for(let i=0;i<7;i++){let d=new Date(s);d.setDate(d.getDate()+i);let k=d.toISOString().slice(0,10);if((data.days[k]||[]).filter(Boolean).length>=4)count++;}html+=`<div class="row"><div><b>${label}</b><div class="muted">${count} Tage mit mindestens 4 Tagesankern</div></div><span class="pill">${Math.round(count/7*100)}%</span></div>`;} $('weekOverview').innerHTML=html;}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
+$('todayDate').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+if(data.notes[todayKey()])$('workoutNote').value=data.notes[todayKey()];
+if(data.weekly[todayKey()])$('weeklyReflection').value=data.weekly[todayKey()];
+renderTasks();renderWorkouts();renderCannabis();renderWeeks();project();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
+</script>
+</body></html>
