@@ -33,7 +33,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}.notice{
  </div>
 </header>
 <nav>
- <button class="active" data-tab="today">Heute</button><button data-tab="fitness">Fitness</button><button data-tab="cannabis">Cannabis</button><button data-tab="heart">Herz</button><button data-tab="structure">Struktur</button><button data-tab="weeks">12 Wochen</button>
+ <button class="active" data-tab="today">Heute</button><button data-tab="fitness">Fitness</button><button data-tab="cannabis">Cannabis</button><button data-tab="heart">Herz</button><button data-tab="nutrition">Ernährung</button><button data-tab="structure">Struktur</button><button data-tab="weeks">12 Wochen</button>
 </nav>
 <section id="today" class="active">
  <div class="card"><h2>Dein Tages-Check-in</h2><div class="muted" id="todayDate"></div><div class="progress"><span id="todayBar"></span></div><div id="todayTasks"></div></div>
@@ -62,6 +62,39 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}.notice{
  <label class="muted" for="heartPrompt">Was habe ich heute für mich getan? Was brauche ich gerade?</label><textarea id="heartPrompt" placeholder="Ein ehrlicher Gedanke reicht…"></textarea><button class="primary" id="saveHeart">Herz-Check-in speichern</button></div>
  <div class="card"><h2>Meine Erinnerung</h2><p>Ich darf die Vergangenheit verarbeiten, ohne sie meine Zukunft bestimmen zu lassen. Ich darf Grenzen haben und trotzdem offen bleiben.</p></div>
 </section>
+
+<section id="nutrition">
+ <div class="card">
+  <h2>🥗 Dein 7-Tage-Ernährungsplan</h2>
+  <p class="muted">Einfach, proteinbetont und günstig. Ziel: Körperfett reduzieren und gleichzeitig Kraft und Muskulatur aufbauen. Reis und Nudeln sind als Trockengewicht angegeben.</p>
+  <div id="mealPlan"></div>
+ </div>
+ <div class="card">
+  <h2>📊 Ernährungstracker – heute</h2>
+  <div class="row"><label for="foodKcal">Kalorien (kcal)</label><input id="foodKcal" type="number" min="0" max="10000" placeholder="z. B. 1850"></div>
+  <div class="row"><label for="foodProtein">Eiweiß (g)</label><input id="foodProtein" type="number" min="0" max="500" placeholder="z. B. 145"></div>
+  <div class="row"><label for="foodWater">Wasser (Liter)</label><input id="foodWater" type="number" min="0" max="10" step="0.1" placeholder="z. B. 2.5"></div>
+  <div class="row"><label for="foodVeg">Obst/Gemüse-Portionen</label><input id="foodVeg" type="number" min="0" max="30" placeholder="z. B. 5"></div>
+  <button class="primary" id="saveFood">Ernährung speichern</button>
+  <div id="foodSummary" class="muted">Für heute noch nichts eingetragen.</div>
+  <p class="muted">Vorläufige Startwerte: ca. 1.850 kcal, 145 g Eiweiß und 2–2,5 Liter Wasser. Nach 2–3 Wochen anhand von Gewichtsverlauf, Hunger, Wohlbefinden und Trainingsleistung überprüfen.</p>
+ </div>
+ <div class="card">
+  <h2>🛒 Wocheneinkauf – maximal 60 €</h2>
+  <p class="muted">Grobe Planpreise für eine Person. Preise schwanken je nach Geschäft und Angebot; Vorräte wie Öl und Gewürze sind nicht vollständig eingerechnet.</p>
+  <div id="shoppingList"></div>
+  <div class="row"><b>Geschätzter Warenkorb</b><b id="basketTotal">–</b></div>
+ </div>
+ <div class="card">
+  <h2>⚖️ Gewicht & Körperentwicklung</h2>
+  <div class="row"><label for="foodWeight">Gewicht (kg)</label><input id="foodWeight" type="number" min="30" max="300" step="0.1" placeholder="z. B. 83.0"></div>
+  <div class="row"><label for="foodWaist">Bauchumfang (cm, optional)</label><input id="foodWaist" type="number" min="30" max="250" step="0.5" placeholder="optional"></div>
+  <button class="primary" id="saveWeight">Messung speichern</button>
+  <div id="weightHistory" class="muted">Noch keine Messungen.</div>
+  <p class="muted">Wiege dich höchstens einmal pro Woche morgens unter ähnlichen Bedingungen. Betrachte auch Kraft, Energie und Wohlbefinden.</p>
+ </div>
+</section>
+
 <section id="structure">
  <div class="card"><h2>Meine Tagesanker</h2><p class="muted">Passe die Uhrzeiten an Früh-, Mittel- oder Spätschicht an. Die Reihenfolge zählt mehr als die Uhrzeit.</p><ul class="weeklist"><li>🌅 Aufstehen, Bett machen, Körperpflege</li><li>🥗 Regelmäßig essen und ausreichend trinken</li><li>🚶 Bewegung oder Training</li><li>📚 Eine kleine Sache für meine Zukunft</li><li>🌙 Abends 10 Minuten reflektieren und morgen vorbereiten</li></ul></div>
  <div class="card"><h2>Sonntags-Reset</h2><p class="muted">20 Minuten für deinen Wochenrückblick.</p><label class="muted" for="weeklyReflection">Was lief gut? Was war schwierig? Was ist nächste Woche wichtig?</label><textarea id="weeklyReflection" placeholder="Dein Wochenrückblick…"></textarea><button class="primary" id="saveWeekly">Wochenrückblick speichern</button></div>
@@ -75,7 +108,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}.notice{
 </main>
 <script>
 const KEY='neustart2027-v1';
-const defaults={days:{},workouts:{},cannabis:{},heart:{},notes:{},weekly:{}};
+const defaults={days:{},workouts:{},cannabis:{},heart:{},notes:{},weekly:{},food:{},weights:{},shopping:{}};
 let data;try{data=Object.assign(defaults,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){data=defaults}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const todayKey=()=>new Date().toISOString().slice(0,10);
@@ -93,6 +126,81 @@ $('saveHeart').onclick=()=>{data.heart[todayKey()]={mood:+$('mood').value,note:$
 $('saveWorkoutNote').onclick=()=>{data.notes[todayKey()]=$('workoutNote').value;save();alert('Trainingsnotiz gespeichert.');};
 $('saveWeekly').onclick=()=>{data.weekly[todayKey()]=$('weeklyReflection').value;save();alert('Wochenrückblick gespeichert.');};
 function renderWeeks(){let html='';for(let w=0;w<12;w++){let s=new Date(start);s.setDate(s.getDate()+w*7);let e=new Date(s);e.setDate(e.getDate()+6);let label=`Woche ${w+1} · ${s.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}–${e.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}`;let count=0;for(let i=0;i<7;i++){let d=new Date(s);d.setDate(d.getDate()+i);let k=d.toISOString().slice(0,10);if((data.days[k]||[]).filter(Boolean).length>=4)count++;}html+=`<div class="row"><div><b>${label}</b><div class="muted">${count} Tage mit mindestens 4 Tagesankern</div></div><span class="pill">${Math.round(count/7*100)}%</span></div>`;} $('weekOverview').innerHTML=html;}
+
+// Version 2.0 – Ernährung
+const mealsV2 = [
+ ["Montag","60 g Haferflocken, 250 g Magerquark, Banane","150 g Hähnchen, 70 g Reis, 200 g TK-Gemüse","200 g Magerquark und Apfel","2 Eier, 200 g Kartoffeln, 150 g Hüttenkäse, Gemüse"],
+ ["Dienstag","250 g Magerquark, 50 g Haferflocken, Apfel","80 g Vollkornnudeln, 70 g rote Linsen, Tomatensauce","2 Eier und Obst","200 g Hüttenkäse, Vollkornbrot, Rohkost"],
+ ["Mittwoch","Haferflocken, Quark und Banane","Linsen-Kartoffel-Eintopf mit Gemüse","Naturjoghurt und Apfel","Omelett aus 3 Eiern mit Gemüse und Vollkornbrot"],
+ ["Donnerstag","Quark-Bowl mit Haferflocken","150 g Hähnchen, 70 g Reis, Gemüse","Magerquark und Banane","Kartoffeln mit Kräuterquark und Salat"],
+ ["Freitag","2 Eier, Vollkornbrot und Obst","Bohnen-Tomaten-Chili mit Reis","250 g Magerquark","Vollkornbrot mit Hüttenkäse und Rohkost"],
+ ["Samstag","Haferflocken, Quark und Banane","Kartoffel-Ei-Pfanne mit Gemüse","Naturjoghurt und Obst","Thunfisch-Bohnen-Salat mit Vollkornbrot"],
+ ["Sonntag","Quark-Bowl mit Haferflocken und Obst","Ofengemüse mit Hähnchen oder Kichererbsen","Apfel und Magerquark","Gemüse-Omelett mit Vollkornbrot"]
+];
+const groceriesV2 = [
+ ["Haferflocken (1 kg)",1.50],["Magerquark (2–2,5 kg)",5.50],["Eier (10 Stück)",2.50],
+ ["Hähnchen (600–800 g)",6.00],["Hüttenkäse (400 g)",2.40],["Naturjoghurt (1 kg)",1.50],
+ ["Reis (1 kg)",2.00],["Vollkornnudeln (500 g)",1.20],["Kartoffeln (2,5 kg)",3.50],
+ ["Rote Linsen (500 g)",1.80],["Bohnen/Kichererbsen (3 Dosen)",2.70],["TK-Gemüse (2 kg)",4.00],
+ ["Möhren und Zwiebeln",2.50],["Bananen und Äpfel",3.50],["Passierte Tomaten (3 Packungen)",2.40],
+ ["Vollkornbrot",1.80],["Salat/Gurken oder saisonales Gemüse",3.00],["Thunfisch (1 Dose)",1.50]
+];
+function renderNutritionV2(){
+ const plan=document.getElementById('mealPlan');
+ if(plan){
+  plan.innerHTML='';
+  mealsV2.forEach(day=>{
+   const card=document.createElement('div');card.className='row';card.style.display='block';
+   const head=document.createElement('b');head.textContent=day[0];card.appendChild(head);
+   ['Frühstück','Mittagessen','Snack','Abendessen'].forEach((label,i)=>{
+    const line=document.createElement('div');line.className='muted';line.style.padding='4px 0';
+    line.textContent=label+': '+day[i+1];card.appendChild(line);
+   });
+   plan.appendChild(card);
+  });
+ }
+ const list=document.getElementById('shoppingList');
+ if(list){
+  list.innerHTML='';let total=0;
+  groceriesV2.forEach((g,i)=>{
+   total+=g[1];
+   const row=document.createElement('div');row.className='row';
+   const label=document.createElement('label');const cb=document.createElement('input');
+   cb.type='checkbox';cb.checked=!!(data.shopping||{})[i];
+   cb.addEventListener('change',()=>{data.shopping=data.shopping||{};data.shopping[i]=cb.checked;save();});
+   label.appendChild(cb);label.appendChild(document.createTextNode(' '+g[0]));
+   const price=document.createElement('span');price.className='muted';price.textContent=g[1].toFixed(2).replace('.',',')+' €';
+   row.append(label,price);list.appendChild(row);
+  });
+  document.getElementById('basketTotal').textContent=total.toFixed(2).replace('.',',')+' € (grobe Planpreise)';
+ }
+ const today=todayKey(), f=(data.food||{})[today];
+ if(f){
+  document.getElementById('foodKcal').value=f.kcal||'';
+  document.getElementById('foodProtein').value=f.protein||'';
+  document.getElementById('foodWater').value=f.water||'';
+  document.getElementById('foodVeg').value=f.veg||'';
+  document.getElementById('foodSummary').textContent=`Gespeichert: ${f.kcal||'–'} kcal · ${f.protein||'–'} g Eiweiß · ${f.water||'–'} l Wasser · ${f.veg||'–'} Portionen Obst/Gemüse`;
+ }
+ const entries=Object.entries(data.weights||{}).sort((a,b)=>b[0].localeCompare(a[0]));
+ const history=document.getElementById('weightHistory');
+ if(history)history.textContent=entries.length?entries.slice(0,10).map(([d,v])=>`${d}: ${v.weight} kg${v.waist?' · Bauchumfang '+v.waist+' cm':''}`).join(' | '):'Noch keine Messungen.';
+}
+document.getElementById('saveFood').addEventListener('click',()=>{
+ const today=todayKey();data.food=data.food||{};
+ data.food[today]={kcal:Number(document.getElementById('foodKcal').value)||0,protein:Number(document.getElementById('foodProtein').value)||0,water:Number(document.getElementById('foodWater').value)||0,veg:Number(document.getElementById('foodVeg').value)||0};
+ save();renderNutritionV2();
+ document.getElementById('foodSummary').textContent='Ernährungseintrag für heute gespeichert.';
+});
+document.getElementById('saveWeight').addEventListener('click',()=>{
+ const weight=Number(document.getElementById('foodWeight').value);
+ if(!weight){alert('Bitte ein Gewicht eintragen.');return;}
+ data.weights=data.weights||{};
+ data.weights[todayKey()]={weight,waist:Number(document.getElementById('foodWaist').value)||null};
+ save();renderNutritionV2();alert('Messung gespeichert.');
+});
+renderNutritionV2();
+
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
 $('todayDate').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 if(data.notes[todayKey()])$('workoutNote').value=data.notes[todayKey()];
